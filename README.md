@@ -1,125 +1,145 @@
-# Aplicación de Autenticación con Geolocalización
+# FoodRuta - Prototipo de Aplicación Móvil
 
-## Descripción General
+## Descripción del proyecto
 
-Esta es una aplicación móvil Android desarrollada en Kotlin que permite a los usuarios autenticarse utilizando correo electrónico y contraseña a través de Firebase Authentication. Una vez autenticados, la aplicación captura la ubicación GPS del dispositivo y almacena las coordenadas (latitud y longitud) del usuario en Firebase Realtime Database en tiempo real.
+FoodRuta es un prototipo no funcional de aplicación móvil Android orientado a una empresa de distribución de alimentos. El proyecto representa visualmente una solución para apoyar la compra de productos, la gestión de pedidos con despacho, el cálculo de costos de envío y el monitoreo de temperatura del camión para proteger la cadena de frío.
 
-La aplicación fue desarrollada como proyecto académico para la asignatura "Taller de Aplicaciones Móviles".
+Este repositorio corresponde a una actividad académica de la asignatura Taller de Aplicaciones Móviles, Semana 7. La documentación organiza el caso de negocio, el modelo Canvas, el prototipo visual y las decisiones de diseño asociadas a la propuesta.
 
-## Tecnologías Utilizadas
+FoodRuta debe entenderse como una propuesta visual y documentativa. No es una aplicación operativa: no registra usuarios reales, no procesa compras, no consulta bases de datos de productos, no ejecuta cálculos reales de despacho y no se conecta a sensores físicos de temperatura.
 
-- **Lenguaje:** Kotlin
-- **Plataforma:** Android (API 21+)
-- **IDE:** Android Studio
-- **Backend:**
-  - Firebase Authentication (autenticación con correo y contraseña)
-  - Firebase Realtime Database (almacenamiento de datos en tiempo real)
-- **Servicios de Ubicación:** FusedLocationProviderClient (Google Play Services)
-- **Build Tool:** Gradle
+## Caso abordado
 
-## Funcionalidades Principales
+El caso se centra en una empresa de distribución de alimentos que necesita representar una experiencia móvil para sus clientes y para el proceso de despacho. La app permite visualizar inicio de sesión con Google/Gmail, catálogo de productos, detalle de producto, carrito, cálculo automático de despacho, estado del pedido y monitoreo de temperatura del camión.
 
-- **Autenticación de Usuarios:** Registro e inicio de sesión utilizando correo electrónico y contraseña
-- **Captura de Ubicación:** Obtención de las coordenadas GPS (latitud y longitud) del dispositivo
-- **Almacenamiento en Tiempo Real:** Guardado automático de la ubicación del usuario en Firebase Realtime Database tras autenticarse correctamente
-- **Gestión de Sesiones:** Mantención segura de la sesión del usuario autenticado
+La propuesta considera especialmente la cadena de frío, ya que algunos productos alimenticios requieren condiciones controladas durante el traslado.
 
-## Requisitos Previos
+## Reglas de negocio del despacho
 
-Antes de instalar y ejecutar la aplicación, asegúrate de tener:
+Las reglas de negocio representadas en el prototipo son las siguientes:
 
-- **Android Studio** versión 4.0 o superior instalado
-- **Java Development Kit (JDK)** versión 11 o superior
-- **Gradle** (incluido en Android Studio)
-- Cuenta en **Firebase** para configurar el proyecto
-- Dispositivo Android o emulador con API 21 o superior
-- Conexión a Internet (requerida para Firebase)
+| Condición de compra | Regla de despacho |
+| --- | --- |
+| Compras sobre $50.000 | Despacho gratis dentro de un radio de 20 km |
+| Compras entre $25.000 y $49.999 | Cobro de $150 por kilómetro recorrido |
+| Compras menores a $25.000 | Cobro de $300 por kilómetro recorrido |
 
-## Instalación
+Estas reglas forman parte del flujo visual y de la documentación del prototipo. No se ejecutan mediante lógica funcional dentro de una aplicación real.
 
-### Pasos para ejecutar el proyecto en Android Studio:
+## Funcionalidades representadas
 
-1. **Clonar el repositorio**
-   ```bash
-   git clone <URL_DEL_REPOSITORIO>
-   cd Semana_6
-   ```
+- Inicio de sesión con Google/Gmail.
+- Pantalla de inicio o menú principal.
+- Catálogo de productos.
+- Detalle de producto con descripción, precio, cantidad y referencia a cadena de frío.
+- Carrito de compras con productos seleccionados y resumen del pedido.
+- Cálculo visual del despacho según monto de compra y distancia.
+- Estado del despacho y seguimiento del avance de entrega.
+- Monitoreo de temperatura del camión y alerta de cadena de frío.
 
-2. **Abrir el proyecto en Android Studio**
-   - Abre Android Studio
-   - Selecciona "Open an Existing Project"
-   - Navega a la carpeta del proyecto y selecciona la carpeta raíz
+## Documentación del proyecto
 
-3. **Configurar Firebase**
-   - Descarga el archivo `google-services.json` desde la consola de Firebase
-   - Coloca el archivo en la carpeta `app/`
-   - Asegúrate de que tu proyecto Firebase está configurado con autenticación por correo/contraseña
-   - Configura la Realtime Database en modo de prueba o con reglas de seguridad según sea necesario
+- [Modelo Canvas](docs/modelo-canvas.md)
+- [Prototipo no funcional](docs/prototipo.md)
+- [Decisiones de diseño](docs/design.md)
 
-4. **Sincronizar Gradle**
-   - Android Studio sincronizará automáticamente las dependencias
-   - Si no ocurre automáticamente, ve a `File > Sync Now`
+## Capturas del prototipo
 
-5. **Ejecutar la aplicación**
-   - Conecta un dispositivo Android o inicia un emulador
-   - Haz clic en el botón "Run" (▶) en la barra de herramientas
-   - Selecciona el dispositivo o emulador destino
+Las capturas del prototipo se organizan en `docs/capturas/` con la siguiente nomenclatura:
 
-## Uso de la Aplicación
+| Archivo | Pantalla |
+| --- | --- |
+| `01-login.png` | Inicio de sesión |
+| `02-inicio.png` | Inicio / menú principal |
+| `03-catalogo.png` | Catálogo de productos |
+| `04-detalle-producto.png` | Detalle de producto |
+| `05-carrito.png` | Carrito de compras |
+| `06-calculo-despacho.png` | Cálculo de despacho |
+| `07-estado-despacho.png` | Estado del despacho |
+| `08-monitoreo-temperatura.png` | Monitoreo de temperatura |
 
-1. **Pantalla de Inicio/Autenticación**
-   - Ingresa tu correo electrónico y contraseña
-   - Si es la primera vez, selecciona la opción de registro
+## Estructura del repositorio
 
-2. **Registro de Nuevo Usuario**
-   - Proporciona un correo electrónico válido
-   - Crea una contraseña segura
-   - Confirma los datos y completa el registro
-
-3. **Captura de Ubicación**
-   - Tras iniciar sesión exitosamente, la aplicación solicita permisos de ubicación
-   - Otorga los permisos solicitados para que la aplicación capture tu ubicación GPS
-
-4. **Almacenamiento de Datos**
-   - Una vez autenticado y con los permisos otorgados, la aplicación automáticamente:
-     - Captura tu posición actual (latitud y longitud)
-     - Almacena estos datos en Firebase Realtime Database
-
-## Estructura General del Proyecto
-
-```
+```text
 Semana_6/
+├── README.md
+├── docs/
+│   ├── modelo-canvas.md
+│   ├── prototipo.md
+│   ├── design.md
+│   └── capturas/
+│       ├── 01-login.png
+│       ├── 02-inicio.png
+│       ├── 03-catalogo.png
+│       ├── 04-detalle-producto.png
+│       ├── 05-carrito.png
+│       ├── 06-calculo-despacho.png
+│       ├── 07-estado-despacho.png
+│       └── 08-monitoreo-temperatura.png
 ├── app/
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/                 # Código fuente en Kotlin
-│   │   │   ├── res/                  # Recursos (layouts, strings, etc.)
-│   │   │   └── AndroidManifest.xml   # Configuración de la aplicación
-│   │   ├── test/                     # Pruebas unitarias
-│   │   └── androidTest/              # Pruebas instrumentadas
-│   ├── build.gradle.kts              # Configuración de Gradle para la app
-│   └── google-services.json          # Configuración de Firebase
-├── gradle/                           # Configuración de Gradle
-├── build.gradle.kts                  # Configuración de Gradle del proyecto
-├── settings.gradle.kts               # Configuración de módulos
-└── README.md                         # Este archivo
+│   └── src/
+│       ├── main/
+│       ├── test/
+│       └── androidTest/
+├── gradle/
+├── build.gradle.kts
+├── settings.gradle.kts
+└── gradlew
 ```
 
-## Equipo de Trabajo
+## Tecnologías y herramientas usadas
 
+Para la documentación y prototipado de FoodRuta se consideran las siguientes herramientas:
+
+- Stitch para generación inicial del prototipo visual.
+- Figma para respaldo u organización del diseño.
+- GitHub para documentación y control del repositorio.
+- Markdown para documentación académica.
+
+El repositorio también conserva una base Android/Kotlin de trabajo académico, útil como contexto técnico del proyecto:
+
+- Lenguaje: Kotlin.
+- Plataforma: Android.
+- IDE: Android Studio.
+- Build tool: Gradle.
+- Firebase Authentication y Firebase Realtime Database como referencias técnicas presentes en el proyecto base.
+- Servicios de ubicación mediante Google Play Services como antecedente técnico del repositorio.
+
+## Requisitos para abrir el proyecto Android
+
+Aunque FoodRuta se documenta como prototipo no funcional, el repositorio puede abrirse como proyecto Android. Para ello se requiere:
+
+- Android Studio instalado.
+- Java Development Kit compatible con el proyecto.
+- Gradle o el wrapper incluido en el repositorio.
+- Dispositivo Android o emulador si se desea revisar la base técnica existente.
+- Configuración de Firebase solo si se trabaja sobre las funcionalidades técnicas heredadas del proyecto base.
+
+## Instalación y revisión local
+
+1. Clonar el repositorio.
+2. Abrir la carpeta raíz del proyecto en Android Studio.
+3. Sincronizar Gradle desde el IDE.
+4. Revisar la documentación Markdown desde `README.md` y la carpeta `docs/`.
+5. Revisar las capturas del prototipo en `docs/capturas/`.
+
+La ejecución en Android Studio corresponde al proyecto técnico existente en el repositorio. Las pantallas de FoodRuta documentadas para Semana 7 no deben interpretarse como una implementación funcional completa.
+
+## Equipo de trabajo
+
+| Rol | Nombre |
+| --- | --- |
 | Desarrolladores | Katerine Rivera y Javier Díaz |
 | Profesor | Marcelo Zepeda |
 
-## Notas Adicionales
+## Notas adicionales
 
-- **Permisos Requeridos:** La aplicación requiere permisos de acceso a ubicación (GPS). En Android 6.0 (API 23) o superior, estos permisos deben solicitarse en tiempo de ejecución.
-
-- **Configuración Firebase:** Asegúrate de que tu base de datos Realtime Database está configurada correctamente y que las reglas de seguridad permiten que usuarios autenticados escriban sus datos de ubicación.
-
-- **Pruebas:** Se recomienda probar la aplicación en un dispositivo físico para garantizar que la captura de GPS funcione correctamente, ya que los emuladores pueden tener limitaciones con la geolocalización.
-
-- **Consideraciones de Privacidad:** Esta aplicación almacena datos de ubicación. En producción, considera implementar políticas de privacidad y obtener consentimiento explícito del usuario para recopilar y almacenar estos datos.
+- El prototipo FoodRuta tiene finalidad académica y documentativa.
+- Las reglas de despacho se presentan para representar el caso, no como cálculo ejecutado por la aplicación.
+- El monitoreo de temperatura se muestra como funcionalidad esperada, pero no existe conexión con sensores reales.
+- Las referencias a Firebase, ubicación y Android/Kotlin corresponden al contexto técnico del repositorio y a la base de trabajo existente.
+- En una implementación real, sería necesario definir políticas de privacidad, reglas de seguridad, manejo de datos personales y validaciones de negocio.
 
 ---
 
-*Última actualización: 26 de abril de 2026*
+Última actualización: 3 de mayo de 2026.
