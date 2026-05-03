@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "144694369921",
-    "project_id": "distanciaapp-10e99",
-    "storage_bucket": "distanciaapp-10e99.firebasestorage.app"
+    "project_number": "REEMPLAZAR_PROJECT_NUMBER",
+    "project_id": "REEMPLAZAR_PROJECT_ID",
+    "storage_bucket": "REEMPLAZAR_PROJECT_ID.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:144694369921:android:361b0b2c1704388878f780",
+        "mobilesdk_app_id": "REEMPLAZAR_MOBILESDK_APP_ID",
         "android_client_info": {
           "package_name": "cl.katerivera.distanciaapp"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDXg7bOZAEBwQoyMibIjul8E7j4NXMls8M"
+          "current_key": "REEMPLAZAR_API_KEY"
         }
       ],
       "services": {

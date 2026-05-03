@@ -91,7 +91,6 @@ Semana_6/
 
 Para la documentación y prototipado de FoodRuta se consideran las siguientes herramientas:
 
-- Stitch para generación inicial del prototipo visual.
 - Figma para respaldo u organización del diseño.
 - GitHub para documentación y control del repositorio.
 - Markdown para documentación académica.
